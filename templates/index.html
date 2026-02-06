@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Chá de Bebê</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+    const supabase = window.supabase.createClient(
+      "https://nylmgqkbosnzhuumfygp.supabase.co",
+      "sb_publishable_QJHFt6i4_a-Y1n5r6jFtQg_01gNT15d"
+    );
+    </script>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+<body>
+<nav class="menu">
+  <a href="#categorias">Categorias</a>
+  <a href="#contato">Contato</a>
+</nav>
+  <div class="filtro-categorias">
+  <button data-cat="all">Todos</button>
+  <button data-cat="roupas">Roupas</button>
+  <button data-cat="cama">Cama e Banho</button>
+  <button data-cat="alimentacao">Alimentação</button>
+</div>
+
+<div class="container" id="categorias">
+
+    <h1>Chá de Bebê do (nome do bebê)</h1>
+    <p class="subtitle">Escolha um presente com carinho 🥰</p>
+
+   <h2 class="categoria" data-cat="roupas">Roupas e fraldas</h2>
+    <ul class="lista-presentes categoria-bloco" id="roupas">
+
+        <li data-id="fralda_p" data-meta="10" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/fralda.jpg') }}" alt="Fralda">
+            <span>Fraldas descartáveis P</span>
+            <small>0 / 10 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="fralda_m" data-meta="10" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/fralda.jpg') }}" alt="Fralda">
+            <span>Fraldas descartáveis M</span>
+            <small>0 / 10 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+         <li data-id="fralda_g" data-meta="10" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/fralda.jpg') }}" alt="Fralda">
+            <span>Fraldas descartáveis G</span>
+            <small>0 / 10 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+             
+          <li data-id="fralda_de_pano" data-meta="3" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/pano.png') }}" alt="Fralda de pano">
+            <span>Fralda de pano (5 unid)</span>
+            <small>0 / 3 escolhidos</small> 
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="body" data-meta="10" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/body.jpg') }}" alt="Body">
+            <span>Body (P,M,G)</span>
+            <small>0 / 10 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+          
+          <li data-id="macacao" data-meta="6" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/macacao.jpg') }}" alt="Macacão">
+            <span>Macacão</span>
+            <small>0 / 6 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="kit_regatinha_p" data-meta="1" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/regata.jpg') }}" alt="Regata">
+            <span>Kit Regatinha P</span>
+            <small>0 / 1 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="kit_regatinha_m" data-meta="1" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/regata.jpg') }}" alt="Regata">
+            <span>Kit Regatinha M</span>
+            <small>0 / 1 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="kit_calca_p" data-meta="1" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/Calca.png') }}" alt="Calça">
+            <span>Kit Calça P</span>
+            <small>0 / 1 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="kit_calca_m" data-meta="1" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/calca.png') }}" alt="Calça">
+            <span>Kit Calça M</span>
+            <small>0 / 1 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+
+          <li data-id="conjunto_pagao" data-meta="2" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/conjunto pagao.jpg') }}" alt="conjunto pagão">
+            <span>Conjunto Pagão</span>
+            <small>0 / 2 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+
+          <li data-id="kit_mijao" data-meta="2" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/kit mijao.jpg') }}" alt="kit mijão">
+            <span>Kit Mijão</span>
+            <small>0 / 2 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+      </ul>
+          
+      <h2 class="categoria" data-cat="cama">Cama e Banho</h2>
+      <ul class="lista-presentes categoria-bloco" id="cama">
+
+         <li data-id="kit_cueiro" data-meta="3" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/cueiro.jpeg') }}" alt="Cueiro">
+            <span>Kit Cueiro (3 unid)</span>
+            <small>0 / 3 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="lenco_umidecido" data-meta="8" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/lencinho.jpg') }}" alt="lencinho">
+            <span>Lenço umedecido</span>
+            <small>0 / 8 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+   
+          <li data-id="lencol_de_elastico" data-meta="3" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/lencol.png') }}" alt="Lençol">
+            <span>Lençol Elástico</span>
+            <small>0 / 3 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+          
+          <li data-id="sabonete_liquido" data-meta="4" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/sabonete.png') }}" alt="Sabonete">
+            <span>Sabonete líquido</span>
+            <small>0 / 4 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+
+          <li data-id="paninho_de_boca" data-meta="3" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/paninho de boca.jpg') }}" alt="paninho de boca"> 
+            <span>Paninho de boca</span>
+            <small>0 / 3 escolhidos</small>
+            <button>Escolher</button>
+        </li>
+        
+          <li data-id="toalha_de_capuz" data-meta="2" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/toalha.png') }}" alt="toalha">
+            <span>Toalha de capuz</span>
+            <small>0 / 2 escolhidos</small> 
+            <button>Escolher</button>
+          </li>
+    </ul>
+
+          <h2 class="categoria" data-cat="alimentacao">Alimentação</h2>
+          <ul class="lista-presentes categoria-bloco" id="alimentacao">
+
+            <li data-id="mamadeiras" data-meta="3" data-usado="0">
+            <img src="{{ url_for('static', filename='imagens/mamadeira.png') }}" alt="Mamadeira">
+            <span>Mamadeiras</span>
+            <small>0 / 3 escolhidos</small>
+            <button>Escolher</button>
+            </li> 
+          </ul>
+</div>
+<section id="contato" class="contato">
+  <h2>Falar com a mamãe 💖</h2>
+  <form id="form-contato">
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <input type="email" name="email" placeholder="Seu email" required>
+    <textarea name="mensagem" placeholder="Escreva sua mensagem..." required></textarea>
+    <button type="submit">Enviar mensagem 💌</button>
+  </form>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 🔹 Buscar dados do Supabase ao carregar a página
+async function carregarPresentes() {
+  const { data, error } = await supabase.from("presentes").select("*");
+
+  if (error) {
+    console.log("Erro ao buscar dados:", error);
+    return;
+  }
+
+  data.forEach(item => {
+    // procura o presente no HTML com o mesmo ID
+    const li = document.querySelector(`li[data-id="${item.id}"]`);
+
+    if (li) {
+      li.dataset.usado = item.usado;
+
+      const meta = parseInt(li.dataset.meta);
+      li.querySelector("small").innerText = `${item.usado} / ${meta} escolhidos`;
+
+      // se já atingiu o limite, desativa botão
+      if (item.usado >= meta) {
+        const botao = li.querySelector("button");
+        botao.disabled = true;
+        botao.innerText = "Completo 🎉";
+      }
+    }
+  });
+}
+
+// chama a função
+carregarPresentes();
+
+  const botoes = document.querySelectorAll(".lista-presentes button");
+  const modal = document.getElementById("modal");
+  const modalItem = document.getElementById("modal-item");
+  const confirmar = document.querySelector(".confirmar");
+  const cancelar = document.querySelector(".cancelar");
+  const pixArea = document.getElementById("pix-area");
+  const botoesFiltro = document.querySelectorAll(".filtro-categorias button");
+const categorias = document.querySelectorAll(".categoria-bloco");
+
+botoesFiltro.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const cat = btn.dataset.cat;
+
+    categorias.forEach(lista => {
+      if (cat === "all" || lista.id === cat) {
+        lista.style.display = "grid";
+        lista.previousElementSibling.style.display = "block"; // mostra o título
+      } else {
+        lista.style.display = "none";
+        lista.previousElementSibling.style.display = "none"; // esconde o título
+      }
+    });
+  });
+});
+
+
+  let itemSelecionado = null;
+
+  botoes.forEach(botao => {
+    botao.addEventListener("click", () => {
+      itemSelecionado = botao.closest("li");
+      modalItem.innerText = itemSelecionado.querySelector("span").innerText;
+      modal.style.display = "flex";
+      pixArea.style.display = "none";
+      document.querySelectorAll("input[name='entrega']").forEach(r => r.checked = false);
+    });
+  });
+
+  cancelar.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+
+  document.querySelectorAll("input[name='entrega']").forEach(radio => {
+    radio.addEventListener("change", () => {
+      pixArea.style.display = radio.value === "pix" ? "block" : "none";
+    });
+  });
+
+  confirmar.addEventListener("click", async () => {
+  confirmar.disabled = true;
+
+  const nome = document.getElementById("nome").value.trim();
+  const tipo = document.querySelector("input[name='entrega']:checked");
+
+  if (!nome || !tipo) {
+    alert("Preencha seu nome e escolha uma opção 💖");
+    confirmar.disabled = false;
+    return;
+  }
+
+  const id = itemSelecionado.dataset.id;
+
+  // 🔥 incrementa direto no banco de forma segura
+  const { data, error } = await supabase.rpc("incrementar_presente", { presente_id: id });
+
+  if (error) {
+    alert("Esse presente já foi todo escolhido 💖");
+    carregarPresentes();
+    modal.style.display = "none";
+    confirmar.disabled = false;
+    return;
+  }
+
+  // dados retornados da função
+  const novoUsado = data.usado;
+  const meta = data.meta;
+
+  itemSelecionado.dataset.usado = novoUsado;
+  itemSelecionado.querySelector("small").innerText = `${novoUsado} / ${meta} escolhidos`;
+
+  if (novoUsado >= meta) {
+    const botao = itemSelecionado.querySelector("button");
+    botao.disabled = true;
+    botao.innerText = "Completo 🎉";
+  }
+
+  modal.style.display = "none";
+  confirmar.disabled = false;
+
+  setTimeout(() => {
+    const msg = document.getElementById("mensagem-obrigado");
+    const texto = document.getElementById("texto-obrigado");
+
+    texto.innerHTML = `Muito obrigado titia(o), <strong>${nome}</strong> 💖<br>
+    Pela ajuda! Deus te abençoe 🙏✨`;
+
+    msg.style.display = "block";
+    setTimeout(() => msg.style.display = "none", 4000);
+  }, 300);
+});
+});
+</script>
+
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h2>Confirmar presente 🎁</h2>
+
+    <p id="modal-item"></p>
+
+    <input type="text" id="nome" placeholder="Seu nome completo" />
+
+    <div class="opcoes">
+      <label>
+        <input type="radio" name="entrega" value="presencial">
+        Entregar no dia do chá 🎉
+      </label>
+
+      <label>
+        <input type="radio" name="entrega" value="pix">
+        Fazer Pix 💖
+      </label>
+    </div>
+
+    <!-- PIX -->
+    <div id="pix-area" class="pix-area">
+      <img src="{{ url_for('static', filename='imagens/pix.jpeg') }}" alt="QR Code Pix">
+      <p class="pix-code">
+        <strong>Copia e cola:</strong><br>
+        00020126330014BR.GOV.BCB.PIX0111707949454065204000053039865802BR5925TALLITA CRISTINE SILVA DE6009SAO PAULO6226052244t3wK5ahpsrkoyVPZdMmO63046A99<br>
+      </p>
+    </div>
+
+    <div class="modal-botoes">
+      <button class="cancelar">Cancelar</button>
+      <button class="confirmar">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div id="mensagem-obrigado" class="mensagem-obrigado">
+  <p id="texto-obrigado"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  emailjs.init({
+  publicKey: "JxbwAhzV8uLYXF5i2",
+});
+
+
+  document.getElementById("form-contato").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.send("service_07lfvnm", "template_dzg75ld", {
+      name: this.nome.value,
+      email: this.email.value,
+      message: this.mensagem.value
+    }).then(function() {
+      alert("Mensagem enviada com sucesso 💖");
+    }, function(error) {
+      console.log(error);
+      alert("Erro ao enviar 😢");
+    });
+
+    this.reset();
+  });
+
+});
+</script>
+</body>
+</html>

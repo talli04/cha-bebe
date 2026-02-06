@@ -1,0 +1,198 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #ffd1dc;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #ff4f9a;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* GRID */
+.lista-presentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+/* CARD */
+.lista-presentes li {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 240px;
+}
+
+/* IMAGEM PADRÃO */
+.lista-presentes img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+
+/* TEXTO */
+.lista-presentes span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lista-presentes small {
+  font-size: 12px;
+  color: #777;
+}
+
+/* BOTÃO */
+.lista-presentes button {
+  background: linear-gradient(135deg, #ff5fa2, #ff85c2);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.lista-presentes button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  .modal-content {
+      background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  max-height: 85vh;      // 🔑 limite de altura
+  overflow-y: auto;      // 🔑 permite rolar
+  text-align: center;
+
+    h2 {
+      margin-bottom: 10px;
+      color: #e85aa0;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .modal-botoes {
+      display: flex;
+      gap: 10px;
+
+      button {
+        flex: 1;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+      }
+
+      .cancelar {
+        background: #ccc;
+      }
+
+      .confirmar {
+        background: #e85aa0;
+        color: white;
+      }
+    }
+  }
+}
+
+.mensagem-obrigado {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e85aa0;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 2000;
+  animation: subir 0.3s ease;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.opcoes {
+  text-align: left;
+  margin: 15px 0;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+}
+
+.pix-area {
+  display: none;
+  margin-top: 15px;
+  text-align: center;
+
+  img {
+    width: 140px !important;   // 🔑 força tamanho pequeno
+    max-width: 140px !important;
+    height: auto;
+    margin: 0 auto 10px;
+    display: block;
+  }
+
+  .pix-code {
+    font-size: 11px;
+    background: #f6f6f6;
+    padding: 8px;
+    border-radius: 8px;
+    word-break: break-all;
+    text-align: left;
+  }
+}
+
